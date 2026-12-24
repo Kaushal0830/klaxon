@@ -6,8 +6,8 @@ This workflow installs Next.js, the Express API, the Python agent, PostgreSQL wi
 
 1. Install AWS CLI v2 and sign in to the new AWS account with credentials that can manage CloudFormation, EC2 networking and key pairs, and read the public Ubuntu AMI parameter. [AWS CLI installation](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 2. Create or import an EC2 SSH key in the region you will deploy to. Set `SSH_PRIVATE_KEY` to the absolute private key path and `ADMIN_CIDR` to your public IPv4 followed by `/32`.
-3. Create a Cloudflare API token limited to `hitanshu.xyz` with **Zone → Zone → Read** and **Zone → DNS → Edit**. Hostinger can remain the registrar. Cloudflare already serves the authoritative nameservers. [Cloudflare API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
-4. Register a GitHub OAuth app with homepage `https://klaxon.hitanshu.xyz` and callback `https://klaxon.hitanshu.xyz/backend/auth/github/callback`. Set its client ID and secret in the private config. [GitHub OAuth app registration](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
+3. Create a Cloudflare API token limited to `kaushal.xyz` with **Zone → Zone → Read** and **Zone → DNS → Edit**. Hostinger can remain the registrar. Cloudflare already serves the authoritative nameservers. [Cloudflare API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/)
+4. Register a GitHub OAuth app with homepage `https://klaxon.kaushal.xyz` and callback `https://klaxon.kaushal.xyz/backend/auth/github/callback`. Set its client ID and secret in the private config. [GitHub OAuth app registration](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app)
 5. Create an OpenRouter key and set `OPENROUTER_API`. Configure the GitHub PAT and target repository when you are ready to index a repo. [OpenRouter key settings](https://openrouter.ai/settings/keys)
 
 A new key pair can be imported from your local SSH public key:
@@ -50,11 +50,11 @@ Fill the blank values. Use the config's hostnames when registering external call
 
 ## Verify connected features
 
-1. Open `https://klaxon.hitanshu.xyz/setup` and use a small GitHub repository you control and a scoped PAT. After setup, sign in through GitHub and verify that your session reaches the dashboard.
+1. Open `https://klaxon.kaushal.xyz/setup` and use a small GitHub repository you control and a scoped PAT. After setup, sign in through GitHub and verify that your session reaches the dashboard.
 2. Generate a small architecture and download its scaffold ZIP. This exercises the actual OpenRouter workflow. Set `OPENROUTER_MODEL` to a model your key can use if the default is unavailable.
 3. Add `GITHUB_TOKEN`, `GITHUB_REPO=owner/repo` and `GITHUB_BRANCH` to the private config and rerun `prepare` if you want CLI ingestion. Use the repo's exact GitHub name and an OpenRouter key with access to the configured chat model and `thenlper/gte-base` embeddings.
 4. On the origin, run the commands below. Inspect the real repository name and citations in Codebase Q&A and the Knowledge Graph.
-5. For webhook delivery, confirm GitHub points to `https://klaxon.hitanshu.xyz/api/v1/webhook/github`, with JSON content type and the same generated signing secret used by the agent. Klaxon can register hooks with a token that has repository webhook access. The agent uses one configured repo for webhook automation. Enable pull-request events only when you want Klaxon to run reviews, which can post comments and update README content. Some dashboard panels ship with sample content independently of this stack.
+5. For webhook delivery, confirm GitHub points to `https://klaxon.kaushal.xyz/api/v1/webhook/github`, with JSON content type and the same generated signing secret used by the agent. Klaxon can register hooks with a token that has repository webhook access. The agent uses one configured repo for webhook automation. Enable pull-request events only when you want Klaxon to run reviews, which can post comments and update README content. Some dashboard panels ship with sample content independently of this stack.
 
 ```sh
 cd /opt/klaxon/current
