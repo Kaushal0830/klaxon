@@ -9,7 +9,7 @@ from agent.core.neo4j_client import Neo4jClient
 from agent.core.retriever import HybridRetriever
 from agent.core.llm import get_model_config
 
-logger = logging.getLogger("archon.impact_service")
+logger = logging.getLogger("klaxon.impact_service")
 logger.info(">>> IMPACT_SERVICE MODULE LOADED — NEW FORMAT v2 <<<")
 print(f"[DEBUG] impact_service.py loaded from: {__file__}")
 print("[DEBUG] NEW FORMAT v2 — using snake_case keys")

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-    echo "Usage: $0 {plan|apply} {holonet|archon} STACK REGION KEY_PAIR ADMIN_CIDR [INSTANCE_TYPE] [DISK_GIB]"
+    echo "Usage: $0 {plan|apply} {holonet|klaxon} STACK REGION KEY_PAIR ADMIN_CIDR [INSTANCE_TYPE] [DISK_GIB]"
 }
 
 if [[ ${1:-} == --help ]]; then usage; exit 0; fi
@@ -11,7 +11,7 @@ action=$1 app=$2 stack=$3 region=$4 key=$5 admin_cidr=$6
 instance_type=${7:-t3.medium}
 disk_size=${8:-60}
 [[ $action == plan || $action == apply ]] || { usage >&2; exit 2; }
-[[ $app == holonet || $app == archon ]] || { usage >&2; exit 2; }
+[[ $app == holonet || $app == klaxon ]] || { usage >&2; exit 2; }
 python3 - "$admin_cidr" <<'PYTHON'
 import ipaddress
 import sys

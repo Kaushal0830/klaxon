@@ -73,7 +73,7 @@ export function HeroSection() {
       <div ref={contentRef} className="flex-1 w-full relative z-10 flex flex-col items-end justify-center pt-40 pr-12">
         <SplitFlapAudioProvider>
           <div className="relative">
-            <SplitFlapText text="Archon" speed={80} />
+            <SplitFlapText text="Klaxon" speed={80} />
             <div className="mt-4">
               <SplitFlapMuteToggle />
             </div>
@@ -83,7 +83,7 @@ export function HeroSection() {
         <div className="mt-10 max-w-lg text-right">
           <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">Your codebase, connected.</p>
           <p className="mt-4 font-mono text-sm text-muted-foreground leading-relaxed">
-            Archon turns code and documentation into connected engineering knowledge.
+            Klaxon turns code and documentation into connected engineering knowledge.
             Explore dependencies, ask questions about your codebase, and turn requirements into architecture blueprints.
           </p>
         </div>

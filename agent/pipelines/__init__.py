@@ -1,1 +1,1 @@
-"""Archon Pipelines — one LangGraph per feature."""
+"""Klaxon Pipelines — one LangGraph per feature."""

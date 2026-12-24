@@ -1,5 +1,5 @@
 """
-Archon Architecture Agent — Flask Backend API
+Klaxon Architecture Agent — Flask Backend API
 
 Endpoints:
   POST /api/v1/architect     — Full pipeline (streaming SSE)
@@ -62,7 +62,7 @@ logging.basicConfig(
     format="%(asctime)s | %(name)-20s | %(levelname)-7s | %(message)s",
     datefmt="%H:%M:%S",
 )
-logger = logging.getLogger("archon.server")
+logger = logging.getLogger("klaxon.server")
 
 # ── Windows Asyncio Fix ───────────────────────────────────────────────────────
 if sys.platform == 'win32':
@@ -213,7 +213,7 @@ def health_check():
     """Health check endpoint."""
     return jsonify({
         "status": "healthy",
-        "service": "archon-architecture-agent",
+        "service": "klaxon-architecture-agent",
         "version": "1.0.0",
         "openrouter_configured": bool(os.getenv("OPENROUTER_API")),
         "github_configured": bool(os.getenv("GITHUB_TOKEN") and os.getenv("GITHUB_REPO")),
@@ -807,7 +807,7 @@ def download_scaffold():
     try:
         archive = build_scaffold_archive(files, data.get("blueprint", ""))
         return Response(archive, mimetype="application/zip", headers={
-            "Content-Disposition": 'attachment; filename="archon-scaffold.zip"'
+            "Content-Disposition": 'attachment; filename="klaxon-scaffold.zip"'
         })
     except (ValueError, TypeError, AttributeError) as error:
         return jsonify({"error": str(error)}), 400
@@ -941,7 +941,7 @@ def internal_error(e):
 if __name__ == "__main__":
     port = int(os.getenv("PORT", 8000))
     debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
-    logger.info(f"🚀 Archon Flask API starting on http://0.0.0.0:{port}")
+    logger.info(f"🚀 Klaxon Flask API starting on http://0.0.0.0:{port}")
     logger.info(f"   Endpoints:")
     logger.info(f"     GET  /api/v1/health")
     logger.info(f"     GET  /api/v1/knowledge/graph")

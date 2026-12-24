@@ -19,7 +19,7 @@ export const getGithubAuthUrl = (joinCode?: string) => {
   return base;
 };
 
-export interface ArchonUser {
+export interface KlaxonUser {
   id: string;
   username: string;
   email: string;

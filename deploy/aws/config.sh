@@ -54,7 +54,7 @@ validate_app_config() {
         value=${!key:-}
         [[ $value =~ ^[A-Za-z0-9_.~-]+$ ]] || fail "Set $key."
     done
-    if [[ $app == archon ]]; then
+    if [[ $app == klaxon ]]; then
         [[ ${OPENROUTER_API:-} =~ ^[a-zA-Z0-9_.~-]+$ ]] || fail 'Set OPENROUTER_API.'
         [[ ${OPENROUTER_MODEL:-} =~ ^[a-zA-Z0-9._:/-]*$ ]] || fail 'Invalid OPENROUTER_MODEL.'
         if [[ -n ${GITHUB_TOKEN:-} || -n ${GITHUB_REPO:-} ]]; then

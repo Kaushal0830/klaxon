@@ -26,7 +26,7 @@ from agent.agents import (
 )
 from agent.core.state import ArchitecturePipelineState
 
-logger = logging.getLogger("archon.pipelines.architecture")
+logger = logging.getLogger("klaxon.pipelines.architecture")
 
 
 # ─── Routing functions ────────────────────────────────────────────────────────

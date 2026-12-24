@@ -34,12 +34,12 @@ export function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-4 border-b border-border/20 bg-background/80 backdrop-blur-md transition-all duration-300"
     >
       {/* Logo */}
-      <Link href="/" aria-label="Archon home" className="flex items-center gap-2">
+      <Link href="/" aria-label="Klaxon home" className="flex items-center gap-2">
         <div className="w-8 h-8 rounded bg-accent/20 flex items-center justify-center border border-accent/50">
           <span className="font-bold text-accent text-sm">⚡</span>
         </div>
         <span className="font-[var(--font-bebas)] text-xl tracking-wide text-foreground hidden md:inline">
-          Archon
+          Klaxon
         </span>
       </Link>
 

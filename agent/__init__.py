@@ -1,5 +1,5 @@
 """
-Archon: The Autonomous Engineering Brain
+Klaxon: The Autonomous Engineering Brain
 
 Modular agent platform with reusable agents and feature-specific pipelines.
 

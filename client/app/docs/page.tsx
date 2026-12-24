@@ -4,8 +4,8 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 
 export const metadata: Metadata = {
-  title: "Archon — Documentation",
-  description: "Set up Archon, index a repository, ask codebase questions, and generate architecture blueprints.",
+  title: "Klaxon — Documentation",
+  description: "Set up Klaxon, index a repository, ask codebase questions, and generate architecture blueprints.",
 }
 
 const sections = [
@@ -36,13 +36,13 @@ export default function DocsPage() {
       <div className="grid-bg pointer-events-none fixed inset-0 opacity-30" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-6 pb-24 pt-32 md:px-12">
         <Link href="/" className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground hover:text-accent">
-          <ArrowLeft size={13} aria-hidden="true" /> Back to Archon
+          <ArrowLeft size={13} aria-hidden="true" /> Back to Klaxon
         </Link>
         <div className="mt-10 border-b border-border/40 pb-10">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">Archon / Documentation</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-accent">Klaxon / Documentation</span>
           <h1 className="mt-4 text-5xl md:text-7xl tracking-tight">GET TO KNOW<br />YOUR SYSTEM.</h1>
           <p className="mt-6 max-w-2xl font-mono text-sm text-muted-foreground leading-relaxed">
-            A practical guide to running Archon, connecting a repository, and working with its engineering context.
+            A practical guide to running Klaxon, connecting a repository, and working with its engineering context.
           </p>
         </div>
 
@@ -55,14 +55,14 @@ export default function DocsPage() {
 
           <div className="min-w-0 space-y-16 [&_section]:scroll-mt-28 [&_h2]:text-3xl [&_h2]:tracking-tight [&_p]:mt-5 [&_p]:font-mono [&_p]:text-sm [&_p]:leading-relaxed [&_p]:text-muted-foreground [&_li]:font-mono [&_li]:text-sm [&_li]:leading-relaxed [&_li]:text-muted-foreground">
             <section id="overview">
-              <h2>01 / What is Archon?</h2>
-              <p>Archon is an engineering dashboard that connects repository indexing, a code knowledge graph, codebase Q&amp;A, and architecture generation. It helps you explore an existing system and turn new requirements into a design you can review.</p>
+              <h2>01 / What is Klaxon?</h2>
+              <p>Klaxon is an engineering dashboard that connects repository indexing, a code knowledge graph, codebase Q&amp;A, and architecture generation. It helps you explore an existing system and turn new requirements into a design you can review.</p>
               <p>The local stack runs a Next.js frontend, an Express API, and a Python agent. PostgreSQL with pgvector stores application data and vectors; Neo4j stores code relationships.</p>
               <Link href="/#solutions" className="mt-5 inline-flex items-center gap-2 font-mono text-xs text-accent hover:underline">Explore the case studies <ArrowUpRight size={14} aria-hidden="true" /></Link>
             </section>
 
             <section id="quickstart">
-              <h2>02 / Run Archon locally</h2>
+              <h2>02 / Run Klaxon locally</h2>
               <p>Start from the project checkout. You need Node.js 20+, Python 3.12, uv, and Docker Compose. The environment setup command generates local secrets and preserves existing environment files.</p>
               <CodeBlock>{setupCommands}</CodeBlock>
               <p>Open <a href="http://localhost:3000/setup" className="text-accent hover:underline">localhost:3000/setup</a> after the services start. Database schemas initialize on the first database start. Use <code className="text-foreground">npm run db:stop</code> to stop the databases while retaining local data.</p>

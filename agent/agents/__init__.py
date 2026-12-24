@@ -1,5 +1,5 @@
 """
-Archon Reusable Agents
+Klaxon Reusable Agents
 
 Individual agent nodes that can be composed into any pipeline.
 """

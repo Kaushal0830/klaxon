@@ -15,7 +15,7 @@ install -d -m 0700 "/var/backups/$app"
 backup_dir=$(mktemp -d "/var/backups/$app/$(date -u +%Y%m%dT%H%M%SZ).XXXXXXXX")
 printf 'Writing private backup to %s\n' "$backup_dir"
 install -m 0600 "/etc/$app-deploy/secrets.env" "$backup_dir/secrets.env"
-if [[ $app == archon ]]; then
+if [[ $app == klaxon ]]; then
     # Keep PostgreSQL and Neo4j consistent by pausing writers for both dumps.
     restart() { "${compose[@]}" up --detach --no-build --wait --wait-timeout 240; }
     trap restart EXIT
@@ -24,7 +24,7 @@ fi
 "${compose[@]}" exec -T postgres pg_dump -U "$app" -d "$app" -Fc > "$backup_dir/postgres.dump"
 "${compose[@]}" exec -T postgres pg_restore --list < "$backup_dir/postgres.dump" > /dev/null
 
-if [[ $app == archon ]]; then
+if [[ $app == klaxon ]]; then
     for database in neo4j system; do
         "${compose[@]}" run --rm --no-deps -T neo4j neo4j-admin database dump "$database" --to-stdout \
             > "$backup_dir/$database.dump"

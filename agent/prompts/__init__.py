@@ -1,1 +1,1 @@
-"""Archon Prompts — organized by domain."""
+"""Klaxon Prompts — organized by domain."""

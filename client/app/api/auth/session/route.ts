@@ -22,7 +22,7 @@ export async function GET() {
       });
     }
 
-    const backendUrl = process.env.ARCHON_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5555";
+    const backendUrl = process.env.KLAXON_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:5555";
     const response = await fetch(`${backendUrl}/auth/status`, {
       headers: {
         Cookie: `token=${token.value}`,
@@ -46,7 +46,7 @@ export async function GET() {
       headers: { "Content-Type": "application/json" },
     });
   } catch (error) {
-    console.error("[Archon] Session check error:", error);
+    console.error("[Klaxon] Session check error:", error);
     return new Response(JSON.stringify({ user: null }), {
       status: 200,
       headers: { "Content-Type": "application/json" },

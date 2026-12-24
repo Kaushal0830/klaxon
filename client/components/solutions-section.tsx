@@ -30,7 +30,7 @@ const caseStudies = [
     title: "Answer the question without hunting through files",
     audience: "Codebase Q&A",
     challenge: "An engineer needs to understand where a behavior lives and how it works.",
-    workflow: "Ask a question in plain language. Archon retrieves relevant code and summaries from the indexed repository and uses that context to build an answer.",
+    workflow: "Ask a question in plain language. Klaxon retrieves relevant code and summaries from the indexed repository and uses that context to build an answer.",
     outcome: "An explanation grounded in retrieved repository context, with source references to inspect alongside the answer.",
     href: "/dashboard/codebase-qa",
     preview: false,
@@ -105,7 +105,7 @@ export function SolutionsSection() {
         <h2 id="solutions-title" className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">CONTEXT AT WORK</h2>
         <p className="mt-6 font-mono text-sm text-muted-foreground leading-relaxed">
           From the first architecture decision to the next engineer joining your team.
-          Explore illustrative case studies across Archon&apos;s workflows. Product previews use sample data.
+          Explore illustrative case studies across Klaxon&apos;s workflows. Product previews use sample data.
         </p>
       </div>
 
@@ -125,7 +125,7 @@ export function SolutionsSection() {
                 {study.preview ? "Product preview" : "Repository workflow"}
               </span>
               <div className="grid gap-6 md:grid-cols-3 md:gap-10">
-                {[["The challenge", study.challenge], ["With Archon", study.workflow], ["The takeaway", study.outcome]].map(([label, text]) => (
+                {[["The challenge", study.challenge], ["With Klaxon", study.workflow], ["The takeaway", study.outcome]].map(([label, text]) => (
                   <div key={label}>
                     <h4 className="font-mono text-[10px] uppercase tracking-widest text-foreground">{label}</h4>
                     <p className="mt-3 font-mono text-xs text-muted-foreground leading-relaxed">{text}</p>

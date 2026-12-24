@@ -42,7 +42,7 @@ export function HeroDemo() {
       if (event.altKey || event.ctrlKey || event.metaKey || /INPUT|TEXTAREA|SELECT/.test((event.target as HTMLElement)?.tagName)) return
       if (event.key === "ArrowRight") { event.preventDefault(); select(index + 1) }
       if (event.key === "ArrowLeft") { event.preventDefault(); select(index - 1) }
-      if (event.key === "Escape") { setArtOnly(false); window.dispatchEvent(new CustomEvent("archon-travel", { detail: 0 })) }
+      if (event.key === "Escape") { setArtOnly(false); window.dispatchEvent(new CustomEvent("klaxon-travel", { detail: 0 })) }
     }
     window.addEventListener("keydown", keydown)
     return () => window.removeEventListener("keydown", keydown)
@@ -66,7 +66,7 @@ export function HeroDemo() {
       <div className="lab-vignette" aria-hidden="true" />
 
       <header className="lab-header">
-        <Link href="/" className="lab-brand" aria-label="Archon home"><span className="lab-brand-mark" aria-hidden="true">Λ</span> ARCHON<span className="lab-header-divider" /><span className="lab-word">EXPLORATIONS</span></Link>
+        <Link href="/" className="lab-brand" aria-label="Klaxon home"><span className="lab-brand-mark" aria-hidden="true">K</span> KLAXON<span className="lab-header-divider" /><span className="lab-word">EXPLORATIONS</span></Link>
         <div className="lab-header-right"><span className="lab-experiment">NETWORK STUDIES / VOL. 03</span><Link href="/" className="lab-back"><ArrowLeft size={13} /> BACK TO SITE</Link></div>
       </header>
 
@@ -76,9 +76,9 @@ export function HeroDemo() {
 
         <div className={`lab-hero-copy${travel > 0.3 ? " is-traveling" : ""}`} key={scene.id}>
           <p className="lab-eyebrow"><span />{scene.tag}</p>
-          <h1>ARCHON<span className="lab-title-dot">.</span></h1>
+          <h1>KLAXON<span className="lab-title-dot">.</span></h1>
           <p className="lab-hero-subtitle">The intelligence behind<br />everything you build.</p>
-          <div className="lab-hero-actions"><Link href="/signup" className="lab-cta">GET STARTED <ArrowRight size={15} /></Link><button className="lab-explore" onClick={() => { window.dispatchEvent(new CustomEvent("archon-travel", { detail: 1 })); }}>ENTER THE NETWORK <ArrowDownLeft size={14} /></button></div>
+          <div className="lab-hero-actions"><Link href="/signup" className="lab-cta">GET STARTED <ArrowRight size={15} /></Link><button className="lab-explore" onClick={() => { window.dispatchEvent(new CustomEvent("klaxon-travel", { detail: 1 })); }}>ENTER THE NETWORK <ArrowDownLeft size={14} /></button></div>
         </div>
 
         <div className="lab-scene-caption" aria-live="polite" aria-atomic="true">
@@ -91,7 +91,7 @@ export function HeroDemo() {
       <section className="lab-controls" aria-label="Explore hero concepts">
         <div className="lab-controls-top">
           <p><ArrowDownLeft size={13} /><span>EXPLORE SIX CONNECTED WORLDS</span></p>
-          <div className="lab-tools"><button onClick={() => { window.dispatchEvent(new CustomEvent("archon-travel", { detail: 0 })); }} aria-label="Reset camera">OVERVIEW <span className="lab-travel-track"><span style={{ width: `${travel * 100}%` }} /></span></button>
+          <div className="lab-tools"><button onClick={() => { window.dispatchEvent(new CustomEvent("klaxon-travel", { detail: 0 })); }} aria-label="Reset camera">OVERVIEW <span className="lab-travel-track"><span style={{ width: `${travel * 100}%` }} /></span></button>
             <button onClick={() => setPaused(value => !value)} aria-label={paused ? "Play animation" : "Pause animation"} aria-pressed={paused}>{paused ? <Play size={13} /> : <Pause size={13} />}<span>{paused ? "PLAY" : "PAUSE"}</span></button>
             <button onClick={() => setArtOnly(value => !value)} aria-label={artOnly ? "Show hero text" : "View artwork only"} aria-pressed={artOnly}>{artOnly ? <Eye size={14} /> : <EyeOff size={14} />}<span>{artOnly ? "SHOW TEXT" : "ART ONLY"}</span></button>
           </div>

@@ -17,11 +17,11 @@ GITHUB_CLIENT_ID=$GITHUB_CLIENT_ID
 GITHUB_CLIENT_SECRET=$GITHUB_CLIENT_SECRET
 GITHUB_WEBHOOK_SECRET=$WEBHOOK_SECRET
 NGROK_URL=https://$APP_HOST
-DB_USER=archon
+DB_USER=klaxon
 DB_PASSWORD=$PG_PASSWORD
 DB_HOST=postgres
 DB_PORT=5432
-DB_DB=archon
+DB_DB=klaxon
 DB_SSL=false
 JWT_SECRET=$JWT_SECRET
 ENCRYPTION_KEY=$ENCRYPTION_KEY
@@ -30,7 +30,7 @@ EOF
 cat > "$release/agent.env" <<EOF
 OPENROUTER_API=$OPENROUTER_API
 OPENROUTER_MODEL=${OPENROUTER_MODEL:-}
-POSTGRES_URL=postgresql://archon:$PG_PASSWORD@postgres:5432/archon
+POSTGRES_URL=postgresql://klaxon:$PG_PASSWORD@postgres:5432/klaxon
 NEO4J_URI=bolt://neo4j:7687
 NEO4J_USERNAME=neo4j
 NEO4J_PASSWORD=$NEO4J_PASSWORD
@@ -41,10 +41,10 @@ GITHUB_BRANCH=${GITHUB_BRANCH:-main}
 EOF
 
 compose "$release" up --detach --wait --wait-timeout 240 postgres neo4j
-init_database archon "$release/server/database/schema.sql" "$release/server/database/vector.sql"
+init_database klaxon "$release/server/database/schema.sql" "$release/server/database/vector.sql"
 if [[ -d $previous ]]; then
     for component in api agent web; do
-        docker image tag "archon-$component" "archon-previous-$component"
+        docker image tag "klaxon-$component" "klaxon-previous-$component"
     done
 fi
 compose "$release" --parallel 1 build
@@ -54,12 +54,12 @@ if ! compose "$release" up --detach --no-build --wait --wait-timeout 180 ||
     if [[ -d $previous ]]; then
         # Image tags from the last release are recorded before rebuilding.
         for component in api agent web; do
-            if docker image inspect "archon-previous-$component" >/dev/null 2>&1; then
-                docker image tag "archon-previous-$component" "archon-$component"
+            if docker image inspect "klaxon-previous-$component" >/dev/null 2>&1; then
+                docker image tag "klaxon-previous-$component" "klaxon-$component"
             fi
         done
         compose "$previous" up --detach --no-build
     fi
-    fail 'Archon startup failed. Check Docker Compose logs.'
+    fail 'Klaxon startup failed. Check Docker Compose logs.'
 fi
 ln -sfnT "$release" "$app_dir/current"

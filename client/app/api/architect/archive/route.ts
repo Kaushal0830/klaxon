@@ -9,7 +9,7 @@ export async function POST(request: Request) {
     })
     return new Response(response.body, { status: response.status, headers: {
       'Content-Type': response.headers.get('content-type') || 'application/octet-stream',
-      'Content-Disposition': 'attachment; filename="archon-scaffold.zip"',
+      'Content-Disposition': 'attachment; filename="klaxon-scaffold.zip"',
     } })
   } catch {
     return NextResponse.json({ error: 'Could not download scaffold' }, { status: 502 })

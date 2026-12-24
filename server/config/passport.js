@@ -50,7 +50,7 @@ if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) passport.u
                             headers: {
                                 Authorization: `Bearer ${orgToken}`,
                                 Accept: "application/vnd.github.v3+json",
-                                "User-Agent": "Archon",
+                                "User-Agent": "Klaxon",
                             },
                         }
                     );

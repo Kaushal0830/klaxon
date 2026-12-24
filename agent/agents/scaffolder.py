@@ -23,7 +23,7 @@ from agent.prompts.scaffolding import (
     PROJECT_README_PROMPT,
 )
 
-logger = logging.getLogger("archon.agents.scaffolder")
+logger = logging.getLogger("klaxon.agents.scaffolder")
 
 
 def _dump(items: list) -> str:

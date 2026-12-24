@@ -319,7 +319,7 @@ export function ArchitectInterface() {
           const response = await fetch('/api/architect/archive', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ files: state.scaffolded_files, blueprint: state.blueprint_markdown }) })
           if (!response.ok) throw new Error((await response.json()).error || 'Download failed')
           blob = await response.blob()
-          name = 'archon-scaffold.zip'
+          name = 'klaxon-scaffold.zip'
         }
         const url = URL.createObjectURL(blob)
         const link = document.createElement('a')

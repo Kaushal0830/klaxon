@@ -1,9 +1,9 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Dedicated Ubuntu EC2 origin with an Elastic IP for Holonet or Archon.
+Description: Dedicated Ubuntu EC2 origin with an Elastic IP for Holonet or Klaxon.
 Parameters:
   App:
     Type: String
-    AllowedValues: [holonet, archon]
+    AllowedValues: [holonet, klaxon]
   KeyName:
     Type: AWS::EC2::KeyPair::KeyName
   AdminCidr:

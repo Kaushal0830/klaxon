@@ -10,7 +10,7 @@ export function EnterpriseSection() {
           <h2 id="enterprise-title" className="mt-4 font-[var(--font-bebas)] text-5xl md:text-7xl tracking-tight">SHARED CONTEXT.<br />BETTER DECISIONS.</h2>
           <p className="mt-6 max-w-lg font-mono text-sm text-muted-foreground leading-relaxed">
             Give your team a shared place to understand its systems. Start with one repository,
-            explore the architecture together, and evaluate how Archon fits your engineering workflow.
+            explore the architecture together, and evaluate how Klaxon fits your engineering workflow.
           </p>
           <div className="mt-8 flex flex-wrap gap-5">
             <Link href="/setup" className="inline-flex items-center gap-3 rounded border border-accent px-6 py-3 font-mono text-[10px] uppercase tracking-widest text-accent hover:bg-accent/10 transition-colors">

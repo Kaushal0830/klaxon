@@ -85,7 +85,7 @@ router.post("/setup", async (req, res) => {
             headers: {
                 Authorization: `Bearer ${github_access_token}`,
                 Accept: "application/vnd.github.v3+json",
-                "User-Agent": "Archon",
+                "User-Agent": "Klaxon",
             },
         });
 
@@ -100,7 +100,7 @@ router.post("/setup", async (req, res) => {
             headers: {
                 Authorization: `Bearer ${github_access_token}`,
                 Accept: "application/vnd.github.v3+json",
-                "User-Agent": "Archon",
+                "User-Agent": "Klaxon",
             },
         });
 

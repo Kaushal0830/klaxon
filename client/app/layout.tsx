@@ -22,7 +22,7 @@ const jetBrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Archon — Universal Dashboard",
+  title: "Klaxon — Universal Dashboard",
   description: "AI-powered engineering intelligence platform",
   icons: {
     icon: [

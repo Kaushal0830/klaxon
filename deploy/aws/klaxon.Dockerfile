@@ -9,7 +9,7 @@ USER node
 CMD ["node", "server.js"]
 
 FROM python:3.12-slim AS agent
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OUTPUT_DIR=/tmp/archon-output
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OUTPUT_DIR=/tmp/klaxon-output
 WORKDIR /app
 COPY agent/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt gunicorn==23.0.0
@@ -23,7 +23,7 @@ COPY client/package.json client/package-lock.json ./
 RUN npm ci
 COPY client/ ./
 ARG PUBLIC_ORIGIN
-ENV ARCHON_API_URL=http://api:5555 \
+ENV KLAXON_API_URL=http://api:5555 \
     NEXT_PUBLIC_API_URL=${PUBLIC_ORIGIN}/backend \
     NEXT_PUBLIC_SERVER_URL=${PUBLIC_ORIGIN}/backend \
     NEXT_PUBLIC_AGENT_URL=${PUBLIC_ORIGIN}/agent \

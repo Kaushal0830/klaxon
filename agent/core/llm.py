@@ -1,5 +1,5 @@
 """
-Archon Core — LLM Client
+Klaxon Core — LLM Client
 
 Shared OpenRouter LLM instance used by ALL agents across ALL pipelines.
 Uses OpenAI-compatible API via OpenRouter.
@@ -18,7 +18,7 @@ from openai import AsyncOpenAI
 env_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".env")
 load_dotenv(env_path)
 
-logger = logging.getLogger("archon.core.llm")
+logger = logging.getLogger("klaxon.core.llm")
 
 # Module-level async client (reused across calls)
 _client: AsyncOpenAI | None = None

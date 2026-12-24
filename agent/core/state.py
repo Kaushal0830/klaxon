@@ -1,5 +1,5 @@
 """
-Archon Core — Shared State Models
+Klaxon Core — Shared State Models
 
 Base state and reusable sub-models used across multiple pipelines.
 Feature-specific states extend BaseAgentState.

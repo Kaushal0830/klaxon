@@ -270,7 +270,7 @@ export function NetworkWorld({variant='nexus',paused=false,onTravel}){
    const onTouchMove=e=>{if(!held)return;const delta=e.touches[0].clientX-downX;yawGoal+=delta*0.004;dragMoved ||= Math.abs(delta)>2;downX=e.touches[0].clientX}
    host.addEventListener('touchstart',onTouchStart,{passive:true});host.addEventListener('touchmove',onTouchMove,{passive:true});host.addEventListener('touchend',up)
    const travelControl=e=>{travelGoal=e.detail;live.current.onTravel?.(travelGoal)}
-   window.addEventListener('archon-travel',travelControl)
+   window.addEventListener('klaxon-travel',travelControl)
    const frameLoop=now=>{
      raf=requestAnimationFrame(frameLoop)
      const dt=last?Math.min((now-last)/1000,0.05):0;last=now
@@ -303,7 +303,7 @@ export function NetworkWorld({variant='nexus',paused=false,onTravel}){
    renderer.domElement.addEventListener('webglcontextlost',contextLost)
    return()=>{
      cancelAnimationFrame(raf);observer.disconnect();reduce.removeEventListener('change',onMotion)
-     window.removeEventListener('pointermove',pointer);window.removeEventListener('pointerup',up);window.removeEventListener('archon-travel',travelControl)
+     window.removeEventListener('pointermove',pointer);window.removeEventListener('pointerup',up);window.removeEventListener('klaxon-travel',travelControl)
      host.removeEventListener('pointerdown',down);host.removeEventListener('wheel',wheel);host.removeEventListener('click',click)
      host.removeEventListener('touchstart',onTouchStart);host.removeEventListener('touchmove',onTouchMove);host.removeEventListener('touchend',up)
      renderer.domElement.removeEventListener('webglcontextlost',contextLost)

@@ -1,5 +1,5 @@
 """
-Archon Core — Shared utilities across all pipelines.
+Klaxon Core — Shared utilities across all pipelines.
 """
 
 from .llm import invoke_llm, invoke_llm_json, parse_json_response

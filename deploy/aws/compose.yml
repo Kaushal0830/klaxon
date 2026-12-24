@@ -3,13 +3,13 @@ services:
     image: pgvector/pgvector:pg17
     restart: unless-stopped
     environment:
-      POSTGRES_USER: archon
-      POSTGRES_DB: archon
+      POSTGRES_USER: klaxon
+      POSTGRES_DB: klaxon
       POSTGRES_PASSWORD: ${PG_PASSWORD:?required}
     volumes:
       - postgres:/var/lib/postgresql/data
     healthcheck:
-      test: [CMD, pg_isready, -h, 127.0.0.1, -U, archon, -d, archon]
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, klaxon, -d, klaxon]
       interval: 3s
       timeout: 3s
       retries: 40
@@ -33,7 +33,7 @@ services:
   api:
     build:
       context: ../..
-      dockerfile: deploy/aws/archon.Dockerfile
+      dockerfile: deploy/aws/klaxon.Dockerfile
       target: api
     restart: unless-stopped
     env_file: ../../api.env
@@ -47,7 +47,7 @@ services:
   agent:
     build:
       context: ../..
-      dockerfile: deploy/aws/archon.Dockerfile
+      dockerfile: deploy/aws/klaxon.Dockerfile
       target: agent
     restart: unless-stopped
     env_file: ../../agent.env
@@ -61,14 +61,14 @@ services:
   web:
     build:
       context: ../..
-      dockerfile: deploy/aws/archon.Dockerfile
+      dockerfile: deploy/aws/klaxon.Dockerfile
       target: web
       args:
         PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?required}
     restart: unless-stopped
     environment:
       AGENT_API_URL: http://agent:8000
-      ARCHON_API_URL: http://api:5555
+      KLAXON_API_URL: http://api:5555
     ports:
       - "127.0.0.1:3100:3000"
     depends_on:

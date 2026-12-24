@@ -21,7 +21,7 @@ export function PricingSection() {
         'Codebase Q&A',
         'Blueprint export',
       ],
-      cta: 'Explore Archon',
+      cta: 'Explore Klaxon',
       href: '/signup',
       highlighted: false,
     },
@@ -175,7 +175,7 @@ export function PricingSection() {
         {/* Bottom CTA */}
         <div className="mt-16 text-center">
           <p className="font-mono text-sm text-muted-foreground mb-4">
-            Evaluating Archon for your team?
+            Evaluating Klaxon for your team?
           </p>
           <a
             href="#enterprise"
