@@ -1,4 +1,4 @@
-# Archon
+# Klaxon
 
 Engineering dashboard with repository indexing, a code knowledge graph, codebase Q&A, and architecture generation. Runs a Next.js frontend, Express API, Python agent, PostgreSQL with pgvector, and Neo4j.
 
