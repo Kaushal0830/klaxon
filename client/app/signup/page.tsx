@@ -342,12 +342,20 @@ export default function SignupPage() {
         </motion.button>
 
         {/* Already have account */}
-        <p className="text-center text-xs font-mono text-muted mt-5">
-          Already have an account?{' '}
-          <Link href="/login" className="text-accent hover:text-accent/80 transition-colors">
-            Sign in →
+        <div className="mt-5 flex flex-col items-center gap-3">
+          <Link
+            href="/dashboard"
+            className="w-full py-2.5 rounded-lg font-mono text-xs font-bold text-center bg-accent/15 border border-accent/40 text-accent hover:bg-accent/25 transition-all"
+          >
+            Skip setup — Explore Live Dashboard →
           </Link>
-        </p>
+          <p className="text-center text-xs font-mono text-muted">
+            Already have an account?{' '}
+            <Link href="/login" className="text-accent hover:text-accent/80 transition-colors">
+              Sign in →
+            </Link>
+          </p>
+        </div>
 
         <p className="text-center text-[10px] font-mono text-muted/40 mt-4">
           Klaxon · AI Engineering Intelligence Platform

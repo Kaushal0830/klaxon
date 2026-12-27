@@ -8,6 +8,7 @@ import {
     BookOpen, Code2, Server, Shield, Layers,
     Trash2, BarChart3
 } from 'lucide-react'
+import { createDemoPathForRole, loadDemoPaths, saveDemoPaths } from '@/lib/demoOnboarding'
 
 interface LearningPath {
     id: string
@@ -78,10 +79,16 @@ export default function OnboardingPage() {
             const res = await fetch('/api/onboarding')
             if (res.ok) {
                 const data = await res.json()
-                setPaths(data.paths || [])
+                const livePaths = data.paths || []
+                if (livePaths.length > 0) {
+                    setPaths(livePaths)
+                    return
+                }
             }
+            setPaths(loadDemoPaths())
         } catch (err) {
-            console.error('Failed to fetch paths:', err)
+            console.error('Failed to fetch paths, loading demo paths:', err)
+            setPaths(loadDemoPaths())
         } finally {
             setLoading(false)
         }
@@ -125,10 +132,21 @@ export default function OnboardingPage() {
                 const data = await res.json()
                 if (data.learning_path) {
                     setPaths(prev => [data.learning_path, ...prev])
+                    return
                 }
             }
+            // Fallback to interactive demo path stored locally
+            await new Promise(r => setTimeout(r, 800))
+            const demoPath = createDemoPathForRole(selectedRole)
+            const updated = [demoPath, ...loadDemoPaths()]
+            saveDemoPaths(updated)
+            setPaths(updated)
         } catch (err) {
-            console.error('Failed to generate path:', err)
+            console.error('Failed to generate path, using demo path:', err)
+            const demoPath = createDemoPathForRole(selectedRole)
+            const updated = [demoPath, ...loadDemoPaths()]
+            saveDemoPaths(updated)
+            setPaths(updated)
         } finally {
             setGenerating(false)
         }
@@ -137,6 +155,12 @@ export default function OnboardingPage() {
     const handleDelete = async (pathId: string) => {
         setDeletingId(pathId)
         try {
+            if (pathId.startsWith('demo-')) {
+                const remaining = loadDemoPaths().filter(p => p.id !== pathId)
+                saveDemoPaths(remaining)
+                setPaths(prev => prev.filter(p => p.id !== pathId))
+                return
+            }
             const res = await fetch(`/api/onboarding/${pathId}`, { method: 'DELETE' })
             if (res.ok) {
                 setPaths(prev => prev.filter(p => p.id !== pathId))

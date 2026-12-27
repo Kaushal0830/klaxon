@@ -34,8 +34,7 @@ export function FeatureLaunchpad() {
             <div className="mb-5">
                 <h2 className="font-sans text-2xl font-bold text-primary tracking-tight">All Features</h2>
                 <p className="font-mono text-sm text-secondary mt-1">
-                    Click any feature to open it. Features marked 'In Development'
-                    will become active as they are built.
+                    Click any workspace below to explore architecture intelligence, graphs, impact analysis, and automation.
                 </p>
             </div>
 

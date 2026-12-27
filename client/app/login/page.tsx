@@ -165,6 +165,12 @@ export default function LoginPage() {
               Create an account
             </button>
           </Link>
+
+          <Link href="/dashboard" id="goto-demo-dashboard-btn" className="block">
+            <button className="w-full py-2.5 rounded-lg font-mono text-xs font-bold bg-accent/15 border border-accent/40 text-accent hover:bg-accent/25 transition-all">
+              Continue to Live Dashboard →
+            </button>
+          </Link>
         </div>
 
         <p className="text-center text-[10px] font-mono text-muted/40 mt-6">

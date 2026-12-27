@@ -1,11 +1,15 @@
 'use client'
-import { ComingSoon } from '@/components/shared/ComingSoon'
-import { BrainCircuit } from 'lucide-react'
+
+import { Suspense } from 'react'
+import { ArchitectInterface } from '@/components/features/architect-interface'
+import { Loader2 } from 'lucide-react'
 
 export default function ArchitectureAgentPage() {
-    return <ComingSoon
-        name="Architecture Agent"
-        description="Describe a system in plain English. Get architecture diagrams, tech stack recommendations, and scaffolded infrastructure."
-        icon={BrainCircuit}
-    />
+    return (
+        <div className="w-full h-full">
+            <Suspense fallback={<div className="w-full h-full flex items-center justify-center"><Loader2 className="w-6 h-6 text-accent animate-spin" /></div>}>
+                <ArchitectInterface />
+            </Suspense>
+        </div>
+    )
 }

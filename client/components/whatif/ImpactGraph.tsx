@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
-import { Maximize2 } from 'lucide-react'
+import { Maximize2, Minimize2 } from 'lucide-react'
 
 export interface GraphNode {
     id: string
@@ -24,6 +24,7 @@ interface ImpactGraphProps {
 
 export function ImpactGraph({ nodes = [], edges = [] }: ImpactGraphProps): React.JSX.Element {
     const [step, setStep] = useState(0)
+    const [fullscreen, setFullscreen] = useState(false)
 
     useEffect(() => {
         const sequence = [
@@ -54,7 +55,7 @@ export function ImpactGraph({ nodes = [], edges = [] }: ImpactGraphProps): React
         <div id="impact-graph" className="px-6 pt-6 mb-8 scroll-mt-20">
             <h3 className="font-sans text-base font-semibold text-primary mb-4">Impact Visualization</h3>
 
-            <div className="border border-dim rounded-2xl overflow-hidden h-[340px] relative bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.04)_0%,transparent_70%)]">
+            <div className={`border border-dim rounded-2xl overflow-hidden relative bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.04)_0%,transparent_70%)] transition-all ${fullscreen ? 'fixed inset-6 z-50 bg-[#0A0A0F] shadow-2xl h-auto' : 'h-[340px]'}`}>
                 <svg width="100%" height="100%" className="absolute inset-0 z-0">
                     <defs>
                         <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -157,9 +158,9 @@ export function ImpactGraph({ nodes = [], edges = [] }: ImpactGraphProps): React
                 </svg>
 
                 <div className="absolute top-3 right-3 flex flex-col gap-1 z-10">
-                    <button onClick={() => alert('Fullscreen mockup')} className="bg-elevated/80 backdrop-blur border border-dim rounded-lg px-2.5 py-1.5 font-mono text-xs text-secondary flex items-center gap-1.5 hover:bg-elevated hover:text-primary transition-colors">
-                        <Maximize2 className="w-3 h-3" />
-                        Fullscreen ⤢
+                    <button onClick={() => setFullscreen((f) => !f)} className="bg-elevated/80 backdrop-blur border border-dim rounded-lg px-2.5 py-1.5 font-mono text-xs text-secondary flex items-center gap-1.5 hover:bg-elevated hover:text-primary transition-colors">
+                        {fullscreen ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+                        {fullscreen ? 'Exit Fullscreen' : 'Fullscreen ⤢'}
                     </button>
                 </div>
             </div>

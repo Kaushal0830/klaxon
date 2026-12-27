@@ -90,10 +90,10 @@ export function HeroSection() {
 
         <div className="mt-8 flex flex-col md:flex-row items-center gap-6 justify-end pr-12">
           <Link
-            href="/signup"
+            href="/dashboard"
             className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-background font-mono text-xs uppercase tracking-widest rounded hover:bg-accent/90 transition-all duration-200 shadow-lg hover:shadow-xl hover:shadow-accent/30"
           >
-            Get Started
+            Launch Dashboard
             <span className="group-hover:translate-x-1 transition-transform">→</span>
           </Link>
           <a

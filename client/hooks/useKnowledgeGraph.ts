@@ -64,13 +64,21 @@ export function useKnowledgeGraph(): KnowledgeGraphHook {
     useEffect(() => {
         setLoading(true);
         fetch('/api/knowledge/graph')
-            .then(res => res.json())
+            .then(res => (res.ok ? res.json() : null))
             .then(data => {
-                setApiData(data);
+                if (data && Array.isArray(data.nodes) && data.nodes.length > 0) {
+                    setApiData({
+                        nodes: data.nodes,
+                        edges: Array.isArray(data.edges) ? data.edges : [],
+                    });
+                } else {
+                    setApiData(null);
+                }
                 setLoading(false);
             })
             .catch(err => {
                 console.error('Failed to fetch graph data:', err);
+                setApiData(null);
                 setLoading(false);
             });
     }, []);

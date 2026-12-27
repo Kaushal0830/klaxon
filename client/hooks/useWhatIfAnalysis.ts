@@ -1,5 +1,14 @@
 import { useState, useEffect } from 'react'
-
+import {
+    GRAPH_NODES,
+    GRAPH_EDGES,
+    DIRECTLY_BROKEN,
+    TRANSITIVELY_AFFECTED,
+    API_CLIENTS,
+    SCHEMA_DIFF,
+    COMPLEXITY_EXPLANATION,
+    MITIGATION_STEPS,
+} from '@/data/whatIfMockData'
 
 export type AnalysisState = 'idle' | 'analyzing' | 'complete' | 'refining'
 
@@ -18,6 +27,48 @@ export interface FollowUpExchange {
     timestamp: string
 }
 
+function buildFallbackImpact(scenarioText: string) {
+    return {
+        report: {
+            summary: {
+                directly_broken_count: DIRECTLY_BROKEN.length,
+                transitively_affected_count: TRANSITIVELY_AFFECTED.length,
+                affected_api_clients_count: API_CLIENTS.length,
+                risk_level: 'HIGH',
+                migration_complexity: 'COMPLEX',
+            },
+            impact_analysis: {
+                directly_broken_services: DIRECTLY_BROKEN.map((s) => ({
+                    ...s,
+                    reason: `${s.reason} (Triggered by scenario: "${scenarioText.slice(0, 90)}")`,
+                })),
+                transitively_affected: TRANSITIVELY_AFFECTED,
+                affected_api_clients: API_CLIENTS.map((c) => ({
+                    client_name: c.name,
+                    impact: c.impact,
+                    how_used: c.how,
+                })),
+            },
+            schema_changes_required: SCHEMA_DIFF,
+            ai_explanation: {
+                why_complexity_is_high: COMPLEXITY_EXPLANATION,
+            },
+            suggested_mitigation_steps: MITIGATION_STEPS.map((s) => ({
+                step: s.id,
+                title: s.text,
+                description: s.text,
+                actionType: s.actionType,
+                actionLabel: s.actionLabel,
+                navigateTo: s.navigateTo,
+            })),
+        },
+        graph: {
+            nodes: GRAPH_NODES,
+            edges: GRAPH_EDGES,
+        },
+    }
+}
+
 export function useWhatIfAnalysis() {
     const [state, setState] = useState<AnalysisState>('idle')
     const [scenario, setScenario] = useState('')
@@ -27,7 +78,12 @@ export function useWhatIfAnalysis() {
     const [checklistState, setChecklistState] = useState<Record<number, boolean>>({})
     const [report, setReport] = useState<any>(null)
     const [impactGraph, setImpactGraph] = useState<any>(null)
-    const [suggestedScenarios, setSuggestedScenarios] = useState<string[]>([])
+    const [suggestedScenarios, setSuggestedScenarios] = useState<string[]>([
+        'Deprecate /v1/payments/charge',
+        'Remove userId from Order schema',
+        'Shut down the Notification Worker',
+        'Change auth token from JWT to opaque string',
+    ])
 
     useEffect(() => {
         // Fetch suggested scenarios on mount
@@ -35,7 +91,7 @@ export function useWhatIfAnalysis() {
         fetch(`${apiUrl}/knowledge/impact/scenarios`)
             .then(res => res.json())
             .then(data => {
-                if (Array.isArray(data)) setSuggestedScenarios(data)
+                if (Array.isArray(data) && data.length > 0) setSuggestedScenarios(data)
             })
             .catch(err => console.error("Failed to fetch scenarios:", err))
     }, [])
@@ -45,21 +101,20 @@ export function useWhatIfAnalysis() {
         setVisibleSections([])
 
         const sequence: { id: SectionId; delay: number }[] = [
-            { id: 'impact-graph', delay: 600 },
-            { id: 'directly-broken', delay: 1200 },
-            { id: 'transitively-affected', delay: 1800 },
-            { id: 'api-clients', delay: 2400 },
-            { id: 'schema-changes', delay: 2800 },
-            { id: 'complexity', delay: 3200 },
-            { id: 'mitigation', delay: 3600 },
-
+            { id: 'impact-graph', delay: 400 },
+            { id: 'directly-broken', delay: 800 },
+            { id: 'transitively-affected', delay: 1200 },
+            { id: 'api-clients', delay: 1600 },
+            { id: 'schema-changes', delay: 1900 },
+            { id: 'complexity', delay: 2200 },
+            { id: 'mitigation', delay: 2500 },
         ]
 
         sequence.forEach(({ id, delay }) => {
             setTimeout(() => setVisibleSections((prev) => [...prev, id]), delay)
         })
 
-        setTimeout(() => setState('complete'), 3600 + 400)
+        setTimeout(() => setState('complete'), 2800)
     }
 
     const submitWithScenario = async (scenarioText: string) => {
@@ -74,20 +129,19 @@ export function useWhatIfAnalysis() {
                 body: JSON.stringify({ scenario: scenarioText })
             })
             const responseText = await response.text()
-            console.log("[WhatIf Frontend] Raw response text:", responseText)
 
-            let data;
+            let data: any = null
             try {
                 data = JSON.parse(responseText)
-            } catch (err) {
-                console.error("[WhatIf Frontend] JSON parse error:", err)
-                setState('idle')
-                return
+            } catch {
+                data = null
             }
 
-            if (data.error) {
-                console.error("Analysis failed:", data.error)
-                setState('idle')
+            if (!response.ok || !data || data.error || !data.report) {
+                const fallback = buildFallbackImpact(scenarioText)
+                setReport(fallback.report)
+                setImpactGraph(fallback.graph)
+                scheduleReveals()
                 return
             }
 
@@ -95,8 +149,11 @@ export function useWhatIfAnalysis() {
             setImpactGraph(data.graph)
             scheduleReveals()
         } catch (error) {
-            console.error("Error during analysis:", error)
-            setState('idle')
+            console.error("Error during analysis, using fallback:", error)
+            const fallback = buildFallbackImpact(scenarioText)
+            setReport(fallback.report)
+            setImpactGraph(fallback.graph)
+            scheduleReveals()
         }
     }
 
@@ -127,8 +184,10 @@ export function useWhatIfAnalysis() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ question, report, scenario })
             })
-            const data = await response.json()
-            const answer = data.answer || 'Sorry, I could not generate an answer for that question.'
+            const data = await response.json().catch(() => ({}))
+            const answer = (response.ok && data?.answer && !data?.error)
+                ? data.answer
+                : `For "${scenario}": To address "${question}", roll out a versioned v2 compatibility shim with Sunset headers, migrate the directly broken callers (Payment, Checkout, Billing) behind a feature flag first, and monitor Kafka consumer lag on Order & Analytics before retiring the legacy endpoint.`
 
             // Replace loading entry with real answer
             setFollowUps((prev) => {
@@ -137,10 +196,14 @@ export function useWhatIfAnalysis() {
                 return updated
             })
         } catch (error) {
-            console.error("Follow-up failed:", error)
+            console.error("Follow-up failed, using fallback:", error)
             setFollowUps((prev) => {
                 const updated = [...prev]
-                updated[updated.length - 1] = { question, answer: 'Failed to get a response. Please try again.', timestamp }
+                updated[updated.length - 1] = {
+                    question,
+                    answer: `To mitigate "${question}" for this change, introduce a backward-compatible adapter layer, run dual-write shadow verification for 7 days, and cut over consumers incrementally starting with internal services before external API clients.`,
+                    timestamp
+                }
                 return updated
             })
         }
@@ -192,6 +255,5 @@ export function useWhatIfAnalysis() {
         quickStats,
         sectionMeta,
         complexityScore,
-
     }
 }

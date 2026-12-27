@@ -54,10 +54,14 @@ export function MitigationChecklist({ steps, checkedIds, onToggle, onNavigate }:
                                  {(step as any).actionType && (
                                     <button
                                         onClick={() => {
-                                            if ((step as any).actionType === 'navigate') {
-                                                onNavigate((step as any).navigateTo!)
+                                            if ((step as any).actionType === 'navigate' && (step as any).navigateTo) {
+                                                onNavigate((step as any).navigateTo)
+                                            } else if ((step as any).actionType === 'diff') {
+                                                onNavigate('/dashboard/ci-enforcer')
+                                            } else if ((step as any).actionType === 'link') {
+                                                onNavigate('/dashboard/doc-generator')
                                             } else {
-                                                alert("Coming soon")
+                                                onToggle(step.id)
                                             }
                                         }}
                                         className="mt-2 flex items-center gap-1.5 border border-dim bg-transparent hover:border-focus text-secondary hover:text-primary transition-colors rounded-lg px-3 py-1.5 font-mono text-xs"

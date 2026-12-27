@@ -9,6 +9,7 @@ import {
     ChevronDown, ChevronUp, Zap, Target, Eye, EyeOff,
     Compass, BarChart3, Youtube
 } from 'lucide-react'
+import { loadDemoPaths, saveDemoPaths } from '@/lib/demoOnboarding'
 
 interface LearningPath {
     id: string
@@ -91,11 +92,25 @@ export default function LearningPathDetailPage({ params }: { params: Promise<{ p
 
     const fetchPathDetail = async () => {
         try {
+            if (pathId.startsWith('demo-')) {
+                const demo = loadDemoPaths().find(p => p.id === pathId)
+                if (demo) {
+                    setPath(demo)
+                    setTasks(demo.tasks || [])
+                }
+                return
+            }
             const res = await fetch(`/api/onboarding/${pathId}`)
             if (res.ok) {
                 const data = await res.json()
                 setPath(data.path || null)
                 setTasks(data.tasks || [])
+            } else {
+                const demo = loadDemoPaths().find(p => p.id === pathId)
+                if (demo) {
+                    setPath(demo)
+                    setTasks(demo.tasks || [])
+                }
             }
         } catch (err) {
             console.error('Failed to fetch path detail:', err)
@@ -109,6 +124,20 @@ export default function LearningPathDetailPage({ params }: { params: Promise<{ p
         setUpdatingModule(moduleId)
 
         try {
+            if (pathId.startsWith('demo-')) {
+                const updatedModules = (path.modules || []).map(m =>
+                    m.id === moduleId ? { ...m, completed } : m
+                )
+                const doneCount = updatedModules.filter(m => m.completed).length
+                const progress_pct = updatedModules.length ? Math.round((doneCount / updatedModules.length) * 100) : 0
+                const status = progress_pct === 100 ? 'completed' : 'active'
+                const updatedPath = { ...path, modules: updatedModules, progress_pct, status }
+                setPath(updatedPath)
+                const all = loadDemoPaths().map(p => (p.id === pathId ? { ...p, ...updatedPath } : p))
+                saveDemoPaths(all as any)
+                return
+            }
+
             const res = await fetch(`/api/onboarding/${pathId}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -133,7 +162,14 @@ export default function LearningPathDetailPage({ params }: { params: Promise<{ p
 
     const handleTaskStatusChange = async (taskId: string, status: string) => {
         try {
-            // Use the backend endpoint directly for tasks
+            if (pathId.startsWith('demo-')) {
+                const updatedTasks = tasks.map(t => (t.id === taskId ? { ...t, status } : t))
+                setTasks(updatedTasks)
+                const all = loadDemoPaths().map(p => (p.id === pathId ? { ...p, tasks: updatedTasks } : p))
+                saveDemoPaths(all as any)
+                return
+            }
+
             const res = await fetch(`/api/onboarding/tasks/${taskId}`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },

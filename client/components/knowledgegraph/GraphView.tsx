@@ -75,7 +75,7 @@ export function GraphView({
     const [edges, setEdges, onEdgesChange] = useEdgesState<Edge>([]);
 
     const buildNodes = useCallback(() => {
-        if (apiData && apiData.nodes.length > 0) {
+        if (apiData && Array.isArray(apiData.nodes) && apiData.nodes.length > 0) {
             // Group nodes by type for hierarchical layout
             const repos: any[] = [];
             const files: any[] = [];
@@ -154,7 +154,7 @@ export function GraphView({
     }, [spotlightNodeId, visibleNodeIds, apiData]);
 
     const buildEdges = useCallback(() => {
-        if (apiData && apiData.edges.length > 0) {
+        if (apiData && Array.isArray(apiData.edges) && apiData.edges.length > 0) {
             return apiData.edges.map(edge => ({
                 id: edge.id,
                 source: edge.source,
@@ -292,7 +292,7 @@ export function GraphView({
                 </button>
 
                 <div className="bg-[#111]/60 backdrop-blur border border-[#2A2A2A] rounded-lg px-3 py-1.5 font-mono text-xs text-[#737373] flex items-center">
-                    {apiData ? `${apiData.nodes.length} nodes` : `${visibleNodeIds.size > 0 ? visibleNodeIds.size : (SERVICES.length + INFRA.length)} of ${SERVICES.length + INFRA.length} nodes`}
+                    {apiData && Array.isArray(apiData.nodes) && apiData.nodes.length > 0 ? `${apiData.nodes.length} nodes` : `${visibleNodeIds.size > 0 ? visibleNodeIds.size : (SERVICES.length + INFRA.length)} of ${SERVICES.length + INFRA.length} nodes`}
                 </div>
             </div>
         </>

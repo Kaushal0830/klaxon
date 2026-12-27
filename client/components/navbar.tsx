@@ -87,6 +87,12 @@ export function Navbar() {
             ) : (
               <>
                 <Link
+                  href="/dashboard"
+                  className="px-4 py-2 bg-accent text-background font-mono text-xs uppercase tracking-widest rounded hover:bg-accent/90 transition-all duration-200 font-bold"
+                >
+                  Dashboard
+                </Link>
+                <Link
                   href="/login"
                   className="font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors duration-200 hidden md:inline"
                 >
@@ -94,7 +100,7 @@ export function Navbar() {
                 </Link>
                 <Link
                   href="/signup"
-                  className="px-4 py-2 border border-accent text-accent font-mono text-xs uppercase tracking-widest rounded hover:bg-accent hover:text-background transition-all duration-200"
+                  className="px-4 py-2 border border-accent text-accent font-mono text-xs uppercase tracking-widest rounded hover:bg-accent hover:text-background transition-all duration-200 hidden md:inline-block"
                 >
                   Sign up
                 </Link>
@@ -143,6 +149,13 @@ export function Navbar() {
                 </button>
               ) : (
                 <>
+                  <Link
+                    href="/dashboard"
+                    className="block font-mono text-sm uppercase tracking-widest bg-accent text-background px-4 py-2 rounded font-bold text-center"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Launch Dashboard
+                  </Link>
                   <Link
                     href="/login"
                     className="block font-mono text-sm uppercase tracking-widest text-muted-foreground hover:text-accent transition-colors"
